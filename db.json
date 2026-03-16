@@ -1,0 +1,56 @@
+{
+  "projects": [
+    {
+      "id": "1",
+      "name": "Design System",
+      "color": "#FF6B6B"
+    },
+    {
+      "id": "2",
+      "name": "Mobile App",
+      "color": "#4ECDC4"
+    },
+    {
+      "id": "3",
+      "name": "Documentation",
+      "color": "#45B7D1"
+    }
+  ],
+  "columns": [
+    {
+      "id": "1",
+      "title": "À faire",
+      "tasks": ["Créer palette de couleurs", "Configurer les composants"]
+    },
+    {
+      "id": "2",
+      "title": "En cours",
+      "tasks": ["Développer interface", "Tester les fonctionnalités"]
+    },
+    {
+      "id": "3",
+      "title": "Terminé",
+      "tasks": ["Setup du projet", "Structure de base"]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "projectId": "1",
+      "title": "Create color palette",
+      "status": "completed"
+    },
+    {
+      "id": "2",
+      "projectId": "1",
+      "title": "Design components",
+      "status": "in-progress"
+    },
+    {
+      "id": "3",
+      "projectId": "2",
+      "title": "Setup project",
+      "status": "pending"
+    }
+  ]
+}
