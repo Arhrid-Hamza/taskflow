@@ -1,73 +1,145 @@
-# React + TypeScript + Vite
+﻿# TaskFlow - React Implementation
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive task management application built with **React 19**, **Vite**, and **Redux Toolkit**. This is the single-page application (SPA) version of TaskFlow, featuring a JSON Server backend for mock API calls.
 
-Currently, two official plugins are available:
+## 🎯 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- ✅ Project management (CRUD operations)
+- ✅ Kanban-style task boards with columns (To Do, In Progress, Done)
+- ✅ User authentication with Redux state management
+- ✅ Multiple design system implementations (CSS Modules, Bootstrap, Material-UI)
+- ✅ Real-time API communication with Axios
+- ✅ Responsive and mobile-friendly design
+- ✅ Protected routes and role-based access
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Category | Technology |
+|----------|------------|
+| Framework | React 19.2 |
+| Build Tool | Vite 7.3 |
+| State Management | Redux Toolkit 2.11 |
+| Styling | Bootstrap 5.3, Material-UI 7.3, Emotion, CSS Modules |
+| HTTP Client | Axios 1.13 |
+| Routing | React Router v7 |
+| Language | TypeScript 5.9 |
+| Backend | JSON Server (mocked REST API) |
+| Package Manager | npm |
 
-## Expanding the ESLint configuration
+## 📥 Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
+- Node.js 22+ and npm 10+
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Setup
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+```bash
+# Navigate to the React app directory
+cd React/taskflow
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Install all dependencies
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🚀 Running the Application
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Development Mode
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Open two terminal windows:
+
+**Terminal 1: Start the development server**
+```bash
+npm run dev
 ```
+- Frontend: http://localhost:5173
+- Hot Module Replacement (HMR) enabled for instant updates
+
+**Terminal 2: Start the JSON Server backend**
+```bash
+npm run json-server
+```
+- Backend API: http://localhost:4000
+- Watches \src/db.json\ for changes
+- Auto-refresh on data modifications
+
+### Production Build
+
+```bash
+# Compile TypeScript and build with Vite
+npm run build
+
+# Preview production build locally
+npm run preview
+```
+
+## 🔐 Authentication
+
+### Login Credentials
+
+| Email | Password | Role |
+|-------|----------|------|
+| admin@taskflow.com | admin123 | Admin |
+| ali@taskflow.com | ali123 | User |
+| sara@taskflow.com | sara123 | User |
+
+**Features:**
+- Session stored in localStorage
+- JWT-like token generation (base64 encoded)
+- Protected routes redirect unauthenticated users to login
+- Automatic logout with session expiration
+
+## 🔗 API Endpoints
+
+JSON Server automatically generates RESTful endpoints:
+
+```bash
+# Users
+GET    /users
+GET    /users?email=admin@taskflow.com
+
+# Projects
+GET    /projects
+POST   /projects
+PUT    /projects/:id
+DELETE /projects/:id
+
+# Columns (Kanban)
+GET    /columns
+PUT    /columns/:id
+```
+
+## 📝 Available Scripts
+
+```bash
+npm run dev          # Start Vite dev server (port 5173)
+npm run build        # Build for production
+npm run lint         # Run ESLint checks
+npm run preview      # Preview production build
+npm run json-server  # Start mock backend API (port 4000)
+```
+
+## 🚀 Deployment
+
+### Deploy to Vercel
+
+1. Push code to GitHub
+2. Connect repository to Vercel
+3. Build command: \
+pm run build\
+4. Output directory: \dist\
+5. Deploy
+
+### Deploy to Netlify
+
+1. Connect GitHub repository
+2. Build command: \
+pm run build\
+3. Publish directory: \dist\
+
+## 📄 License
+
+MIT License
+
+---
+
+**Built with ❤️ using React and Vite**
